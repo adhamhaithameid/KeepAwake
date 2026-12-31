@@ -12,9 +12,12 @@ struct LivePowerStatusProvider: PowerStatusProviding {
         let description = list.first.flatMap { IOPSGetPowerSourceDescription(info, $0).takeUnretainedValue() as? [String: Any] }
         let batteryLevel = description?[kIOPSCurrentCapacityKey as String] as? Int
 
+        let source = description?[kIOPSPowerSourceStateKey as String] as? String
+
         return PowerSnapshot(
             batteryLevel: batteryLevel,
-            isLowPowerModeEnabled: ProcessInfo.processInfo.isLowPowerModeEnabled
+            isLowPowerModeEnabled: ProcessInfo.processInfo.isLowPowerModeEnabled,
+            isOnBattery: source == kIOPSBatteryPowerValue
         )
     }
 }

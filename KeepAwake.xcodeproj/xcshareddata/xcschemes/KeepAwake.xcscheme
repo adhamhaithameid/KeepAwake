@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1430"
+   LastUpgradeVersion = "1600"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
+      buildArchitectures = "Automatic"
       runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
@@ -29,9 +30,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3E9F4421216D82BC9DE1BB3F"
-               BuildableName = "KeepAwakeHelper"
-               BlueprintName = "KeepAwakeHelper"
+               BlueprintIdentifier = "25F26C8858308D1FE8B6CB65"
+               BuildableName = "KeepAwakeInstaller.app"
+               BlueprintName = "KeepAwakeInstaller"
                ReferencedContainer = "container:KeepAwake.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>

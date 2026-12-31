@@ -4,6 +4,8 @@ import Foundation
 protocol ActivationSessionManaging: AnyObject {
     var activeSession: ActivationSession? { get }
     var lastStopReason: StopReason? { get }
+    /// Called when a rule or the timer ends a session, not the user.
+    var onAutoStop: ((StopReason) -> Void)? { get set }
     func start(duration: ActivationDuration, options: SessionOptions) async
     func stop(reason: StopReason) async
     /// Synchronous teardown for use in `applicationWillTerminate`.
@@ -16,6 +18,8 @@ protocol ActivationSessionManaging: AnyObject {
 final class ActivationSessionController: ObservableObject, ActivationSessionManaging {
     @Published private(set) var activeSession: ActivationSession?
     @Published private(set) var lastStopReason: StopReason?
+
+    var onAutoStop: ((StopReason) -> Void)?
 
     private let assertions: WakeAssertionControlling
     private let powerStatusProvider: PowerStatusProviding
@@ -57,11 +61,11 @@ final class ActivationSessionController: ObservableObject, ActivationSessionMana
 
         // IOKit assertion (synchronous, never suspends on MainActor).
         do {
-            try assertions.activate(allowDisplaySleep: options.allowDisplaySleep,
-                                    allowPowerNap: options.allowPowerNap)
+            try assertions.activate(allowDisplaySleep: options.allowDisplaySleep)
         } catch {
+            assertions.deactivate()   // release a half-taken pair
             activeSession = nil
-            lastStopReason = .manual
+            lastStopReason = .assertionFailed
             return
         }
 
@@ -97,6 +101,9 @@ final class ActivationSessionController: ObservableObject, ActivationSessionMana
 
         // ── Reactive Low Power Mode observer ───────────────────────────────
         startPowerStateObserver(options: options)
+
+        // The monitors only report changes, so check the rules once now.
+        await evaluatePowerRules(using: currentSnapshot)
     }
 
     // MARK: - Stop
@@ -110,6 +117,11 @@ final class ActivationSessionController: ObservableObject, ActivationSessionMana
         assertions.deactivate()
         activeSession = nil
         lastStopReason = reason
+
+        switch reason {
+        case .expired, .batteryThreshold, .lowPowerMode: onAutoStop?(reason)
+        case .manual, .replaced, .appTermination, .assertionFailed: break
+        }
     }
 
     /// Synchronous teardown called from `applicationWillTerminate`.
@@ -136,6 +148,7 @@ final class ActivationSessionController: ObservableObject, ActivationSessionMana
         guard let activeSession else { return }
 
         if let threshold = activeSession.options.batteryThreshold,
+           snapshot.isOnBattery,
            let batteryLevel = snapshot.batteryLevel,
            batteryLevel < threshold {
             await stop(reason: .batteryThreshold)

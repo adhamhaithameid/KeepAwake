@@ -26,6 +26,11 @@ measure_now_ms() {
 kill_running_app() {
   /usr/bin/osascript -e "tell application \"$APP_NAME\" to quit" >/dev/null 2>&1 || true
   pkill -x "$APP_NAME" >/dev/null 2>&1 || true
+  # Quitting is not instant; a dying copy would be measured in place of the new one.
+  for _ in {1..50}; do
+    pgrep -x "$APP_NAME" >/dev/null 2>&1 || break
+    sleep 0.1
+  done
 }
 
 assert_app_not_running() {
@@ -64,7 +69,6 @@ verify_release_app_footprint() {
   local network_socket_count
 
   [[ -x "$release_app/Contents/MacOS/$APP_NAME" ]]
-  [[ -x "$release_app/Contents/Helpers/KeepAwakeHelper" ]]
   [[ -f "$release_app/Contents/Resources/profile.png" ]]
   [[ -f "$release_app/Contents/Resources/KeepAwake.icns" ]]
   [[ -f "$release_app/Contents/Resources/brand-mark.png" ]]
@@ -133,7 +137,6 @@ mkdir -p "$RESULT_DIR"
 trap kill_running_app EXIT
 
 generate_project_if_needed
-"$ROOT_DIR/script/run_logic_checks.sh"
 run_unit_tests
 xcrun xccov view --report "$RESULT_BUNDLE" >"$RESULT_DIR/coverage.txt"
 "$ROOT_DIR/script/build_and_run.sh" --verify

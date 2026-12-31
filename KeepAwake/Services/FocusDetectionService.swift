@@ -65,30 +65,38 @@ final class FocusDetectionService {
             forName: NSNotification.Name("com.apple.notificationcenter.focus.on"),
             object: nil, queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            self.lastKnownFocusState = true
-            self.onFocusEnabled?()
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.lastKnownFocusState = true
+                self.onFocusEnabled?()
+            }
         }
 
         focusOffObserver = dnc.addObserver(
             forName: NSNotification.Name("com.apple.notificationcenter.focus.off"),
             object: nil, queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            self.lastKnownFocusState = false
-            self.onFocusDisabled?()
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.lastKnownFocusState = false
+                self.onFocusDisabled?()
+            }
         }
 
         // Screen Sharing / AirPlay receiver
         sharingStartObserver = dnc.addObserver(
             forName: NSNotification.Name("com.apple.screensharing.started"),
             object: nil, queue: .main
-        ) { [weak self] _ in self?.onScreenSharingStarted?() }
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.onScreenSharingStarted?() }
+        }
 
         sharingStopObserver = dnc.addObserver(
             forName: NSNotification.Name("com.apple.screensharing.stopped"),
             object: nil, queue: .main
-        ) { [weak self] _ in self?.onScreenSharingStopped?() }
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.onScreenSharingStopped?() }
+        }
     }
 
     private func unregisterDistributedObservers() {

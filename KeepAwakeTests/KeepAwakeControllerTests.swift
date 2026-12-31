@@ -37,7 +37,7 @@ final class KeepAwakeControllerTests: XCTestCase {
     func test_launch_activates_default_duration_when_enabled() async {
         let defaults = UserDefaults(suiteName: #function)!
         defaults.removePersistentDomain(forName: #function)
-        let settings = AppSettings(userDefaults: defaults)
+        let settings = AppSettings(store: defaults)
         settings.activateOnLaunch = true
 
         let sessionController = SessionControllerSpy()
@@ -46,7 +46,8 @@ final class KeepAwakeControllerTests: XCTestCase {
             sessionController: sessionController,
             windowManager: WindowManagerSpy(),
             launchAtLoginManager: LaunchAtLoginManagerSpy(),
-            linkOpener: NoOpLinkOpener()
+            linkOpener: NoOpLinkOpener(),
+            focusService: FocusDetectionService()
         )
 
         await controller.handleLaunch()
@@ -54,10 +55,10 @@ final class KeepAwakeControllerTests: XCTestCase {
         XCTAssertEqual(sessionController.startedDurations, [.minutes(15)])
     }
 
-    func test_first_launch_opens_settings_window() async {
+    func test_first_launch_leaves_settings_to_onboarding() async {
         let defaults = UserDefaults(suiteName: #function)!
         defaults.removePersistentDomain(forName: #function)
-        let settings = AppSettings(userDefaults: defaults)
+        let settings = AppSettings(store: defaults)
         let windowManager = WindowManagerSpy()
 
         let controller = KeepAwakeController(
@@ -65,20 +66,21 @@ final class KeepAwakeControllerTests: XCTestCase {
             sessionController: SessionControllerSpy(),
             windowManager: windowManager,
             launchAtLoginManager: LaunchAtLoginManagerSpy(),
-            linkOpener: NoOpLinkOpener()
+            linkOpener: NoOpLinkOpener(),
+            focusService: FocusDetectionService()
         )
 
         await controller.handleLaunch()
 
-        XCTAssertEqual(windowManager.openCalls, 1)
-        XCTAssertEqual(windowManager.selectedTabs, [.settings])
+        // Onboarding (AppDelegate) owns first run since 056522f.
+        XCTAssertEqual(windowManager.openCalls, 0)
     }
 
     private func makeController(
         sessionController: SessionControllerSpy = SessionControllerSpy()
     ) -> KeepAwakeController {
         let defaults = UserDefaults(suiteName: UUID().uuidString)!
-        let settings = AppSettings(userDefaults: defaults)
+        let settings = AppSettings(store: defaults)
         let windowManager = WindowManagerSpy()
         let loginManager = LaunchAtLoginManagerSpy()
 
@@ -87,7 +89,8 @@ final class KeepAwakeControllerTests: XCTestCase {
             sessionController: sessionController,
             windowManager: windowManager,
             launchAtLoginManager: loginManager,
-            linkOpener: NoOpLinkOpener()
+            linkOpener: NoOpLinkOpener(),
+            focusService: FocusDetectionService()
         )
     }
 }
@@ -95,12 +98,17 @@ final class KeepAwakeControllerTests: XCTestCase {
 private final class SessionControllerSpy: ActivationSessionManaging {
     var activeSession: ActivationSession?
     var lastStopReason: StopReason?
+    var onAutoStop: ((StopReason) -> Void)?
     var startedDurations: [ActivationDuration] = []
     var stopCalls = 0
 
     func start(duration: ActivationDuration, options: SessionOptions) async {
         startedDurations.append(duration)
         activeSession = ActivationSession(duration: duration, startedAt: .now, endsAt: nil, options: options)
+    }
+
+    func deactivateSync() {
+        activeSession = nil
     }
 
     func stop(reason: StopReason) async {

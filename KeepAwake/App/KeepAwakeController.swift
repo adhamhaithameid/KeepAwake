@@ -1,6 +1,5 @@
 import Combine
 import Foundation
-import IOKit.ps
 
 @MainActor
 final class KeepAwakeController: ObservableObject {
@@ -27,7 +26,6 @@ final class KeepAwakeController: ObservableObject {
     private let notifications: NotificationManager
     private let focusService: FocusDetectionService
     private var cancellables: Set<AnyCancellable> = []
-    private var lastHandledStopReason: StopReason?
     /// True when the session was auto-started by a Focus Mode trigger.
     private var sessionStartedByFocus = false
 
@@ -53,13 +51,13 @@ final class KeepAwakeController: ObservableObject {
             .sink { [weak self] _ in self?.objectWillChange.send() }
             .store(in: &cancellables)
 
-        if let obs = sessionController as? ActivationSessionController {
-            obs.objectWillChange
-                .sink { [weak self] _ in
-                    self?.handleSessionChange(obs)
-                    self?.objectWillChange.send()
-                }
+        if let observable = sessionController as? ActivationSessionController {
+            observable.objectWillChange
+                .sink { [weak self] _ in self?.objectWillChange.send() }
                 .store(in: &cancellables)
+        }
+        self.sessionController.onAutoStop = { [weak self] reason in
+            self?.handleAutoStop(reason)
         }
 
         // Wire the "Extend +30m" notification action.
@@ -88,14 +86,9 @@ final class KeepAwakeController: ObservableObject {
         }
     }
 
-    /// Current device battery level (nil when on AC with no battery info).
+    /// Current device battery level (nil on a Mac with no battery).
     var currentBatteryLevel: Int? {
-        let info = IOPSCopyPowerSourcesInfo().takeRetainedValue()
-        let list = IOPSCopyPowerSourcesList(info).takeRetainedValue() as Array
-        let desc = list.first.flatMap {
-            IOPSGetPowerSourceDescription(info, $0).takeUnretainedValue() as? [String: Any]
-        }
-        return desc?[kIOPSCurrentCapacityKey as String] as? Int
+        LivePowerStatusProvider().currentSnapshot().batteryLevel
     }
 
     // MARK: - Lifecycle
@@ -149,13 +142,15 @@ final class KeepAwakeController: ObservableObject {
 
     func activate(duration: ActivationDuration) async {
         selectedDurationID = duration.id
-        lastHandledStopReason = nil
         lastAssertionError = nil
         await sessionController.start(duration: duration, options: settings.sessionOptions)
-        // SE-7: If the session didn't actually start (IOKit assertion failed),
-        // surface a brief error message so the user knows why.
+        // SE-7: tell the user why the session did not start.
         if !isActive {
-            lastAssertionError = "Could not create power assertion. Check System Preferences → Energy Saver."
+            switch sessionController.lastStopReason {
+            case .lowPowerMode: lastAssertionError = "Not started: Low Power Mode is on."
+            case .batteryThreshold: lastAssertionError = "Not started: battery is below your threshold."
+            default: lastAssertionError = "macOS refused the request to stay awake."
+            }
             statusMessage = "Failed to start session"
             // Auto-clear the error banner after 6 seconds.
             Task {
@@ -247,32 +242,18 @@ final class KeepAwakeController: ObservableObject {
         return "\(m)m"
     }
 
-    private func handleSessionChange(_ obs: ActivationSessionController) {
-        guard obs.activeSession == nil else { return }
-        let reason = obs.lastStopReason
-        guard reason != nil,
-              reason != lastHandledStopReason,
-              reason != .manual,
-              reason != .appTermination,
-              reason != .replaced else { return }
-        lastHandledStopReason = reason
-        // Clear the selected-duration highlight so the Durations tab doesn't
-        // show a stale active ring after an auto-stop (SE-6).
+    private func handleAutoStop(_ reason: StopReason) {
+        // No stale highlight in the Durations tab after an auto-stop (SE-6).
         selectedDurationID = nil
-        if let autoReason = reason {
-            notifications.notifyAutoStop(reason: autoReason)
-            switch autoReason {
-            case .lowPowerMode:
-                statusMessage = "Stopped — Low Power Mode active"
-            case .batteryThreshold:
-                statusMessage = "Stopped — battery below threshold"
-            case .expired:
-                statusMessage = "Session ended"
-                // UX-5: Notify listener (StatusItemController) to flash the icon.
-                onSessionExpired?()
-            default: break
-            }
-            objectWillChange.send()
+        sessionStartedByFocus = false
+        switch reason {
+        case .lowPowerMode: statusMessage = "Stopped — Low Power Mode active"
+        case .batteryThreshold: statusMessage = "Stopped — battery below threshold"
+        case .expired:
+            statusMessage = "Session ended"
+            onSessionExpired?()
+        case .manual, .replaced, .appTermination, .assertionFailed: return
         }
+        notifications.notifyAutoStop(reason: reason)
     }
 }
