@@ -30,6 +30,13 @@ If battery-aware rules are enabled, the app also reads current battery percentag
 
 ## Network Access
 
-The app itself does not need network access to keep your Mac awake.
+The app does not need network access to keep your Mac awake.
+
+It connects to GitHub for two things:
+
+- **Updates.** The app asks before it checks on its own. You can also choose **Check for Updates…** in the menu. No system profile is sent.
+- **Installer.** The installer downloads the latest release.
+
+GitHub sees your IP address for these requests, as with any download.
 
 Links in the About page may open external websites if you click them.

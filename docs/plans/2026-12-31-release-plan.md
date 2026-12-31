@@ -84,4 +84,13 @@ These replace any different text above.
 
 ## Progress
 
-Phases 0 to 2: done locally. The workflows have not run on GitHub, because nothing is pushed.
+Phases 0 to 2: done, on branch `release/1.0`. CI passed on Intel and Apple silicon.
+
+Phase 3: built and tested locally. A 1.0.0 app updated itself to 1.0.1 from a local server.
+
+Phase 3 changes from the table above:
+
+- The update feed is `appcast.xml` on each GitHub release, not on the website.
+- The cask is `Casks/keepawake.rb` in this repository. It installs the latest release, so CI does not change it.
+
+Still open: the `SPARKLE_PRIVATE_KEY` GitHub secret, a key backup, the merge to `master`, and the first release.

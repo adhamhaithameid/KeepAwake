@@ -88,10 +88,18 @@ If you accidentally press ⌘Q while a session is running, KeepAwake asks you to
 
 ## Getting started
 
-1. Download the latest [release](https://github.com/adhamhaithameid/KeepAwake/releases).
-2. Drag `KeepAwake.app` into your **Applications** folder.
-3. Open it — the ☕ icon appears in your menu bar.
-4. Left-click to start your first session.
+**Installer:** download [KeepAwake-Installer.dmg](https://github.com/adhamhaithameid/KeepAwake/releases/latest/download/KeepAwake-Installer.dmg), open **Install KeepAwake**, and click **Install**.
+
+**Homebrew:**
+
+```bash
+brew tap adhamhaithameid/keepawake https://github.com/adhamhaithameid/KeepAwake
+brew install --cask adhamhaithameid/keepawake/keepawake
+```
+
+**Manual:** download the [release](https://github.com/adhamhaithameid/KeepAwake/releases) DMG and drag `KeepAwake.app` into **Applications**.
+
+Then left-click the ☕ icon in the menu bar to start your first session.
 
 > [!IMPORTANT]
 > 1. Open KeepAwake once. macOS blocks it, because the app is not notarized by Apple.
@@ -107,7 +115,7 @@ If you accidentally press ⌘Q while a session is running, KeepAwake asks you to
 
 ## Privacy
 
-KeepAwake has no internet connection, no analytics, no tracking, and no accounts.
+KeepAwake has no analytics, no tracking, and no accounts. It uses the internet only to check for and download updates from GitHub, and it asks before it checks on its own.
 
 It does **not** require:
 - Accessibility access

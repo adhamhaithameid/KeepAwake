@@ -2,9 +2,13 @@
 
 ## 1. Download
 
-Download the latest `KeepAwake` release from GitHub.
+Choose one:
 
-## 2. Move To Applications
+- **Installer:** download `KeepAwake-Installer.dmg` from the latest release. Open **Install KeepAwake** and click **Install**.
+- **Homebrew:** run `brew tap adhamhaithameid/keepawake https://github.com/adhamhaithameid/KeepAwake`, then `brew install --cask adhamhaithameid/keepawake/keepawake`.
+- **Manual:** download `KeepAwake-macOS.dmg`.
+
+## 2. Move To Applications (manual download only)
 
 Drag `KeepAwake.app` into your Applications folder.
 

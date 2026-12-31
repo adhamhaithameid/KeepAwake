@@ -12,6 +12,7 @@ All notable changes to KeepAwake are documented here.
 - Notify before a session ends, with an "Extend +30m" button.
 - Start on Focus or screen sharing, and at login.
 - Universal app for Intel and Apple silicon, macOS 13 or later.
+- Signed in-app updates, a web installer and a Homebrew cask.
 
 ### Fixed before release
 
