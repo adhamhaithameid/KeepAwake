@@ -27,10 +27,10 @@ Open **Settings** if you want to:
 - stop automatically in Low Power Mode
 - allow the display to sleep while the Mac stays awake
 
-## Unsigned App Warning
+## First Launch
 
-If macOS shows an unsigned-app warning:
+1. Open KeepAwake once. macOS blocks it, because the app is not notarized by Apple.
+2. On macOS 15 or later: open **System Settings → Privacy & Security**, then click **Open Anyway**.
+3. On macOS 13 or 14: right-click `KeepAwake.app`, choose **Open**, then confirm **Open**.
 
-1. Right-click `KeepAwake.app`
-2. Choose **Open**
-3. Confirm **Open**
+You do this only once.

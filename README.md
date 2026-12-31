@@ -75,11 +75,8 @@ Set a battery percentage threshold and KeepAwake will stop automatically when yo
 - **Focus Mode** — KeepAwake can activate automatically whenever you turn on Focus or Do Not Disturb, so presentations and deep-work sessions always stay awake.
 - **Screen Sharing** — detects when you start screen sharing (or AirPlay mirroring) and activates immediately. No clicks needed.
 
-### 💤 Allow Power Nap
-Running a long backup or iCloud sync? Enable **Allow Power Nap** and KeepAwake keeps your Mac awake without blocking background tasks like Time Machine, push email, and iCloud Drive.
-
 ### 🖥 Optional display control
-By default, KeepAwake keeps the system awake but lets the display sleep normally. Turn off **Allow Display Sleep** if you need the screen to stay on too.
+By default, KeepAwake keeps the Mac and the display awake. Turn on **Allow Display Sleep** to let the screen sleep while the Mac stays awake.
 
 ### 🔔 Notifications
 KeepAwake taps you on the shoulder 5 minutes before a session ends, with an **Extend +30m** button right in the notification. Auto-stop events (Low Power Mode, battery threshold) also send a notification explaining why the session ended.
@@ -96,8 +93,12 @@ If you accidentally press ⌘Q while a session is running, KeepAwake asks you to
 3. Open it — the ☕ icon appears in your menu bar.
 4. Left-click to start your first session.
 
-> [!TIP]
-> macOS may warn about an unidentified developer on first launch. Right-click `KeepAwake.app`, choose **Open**, then confirm **Open** in the dialog that appears. You only need to do this once.
+> [!IMPORTANT]
+> 1. Open KeepAwake once. macOS blocks it, because the app is not notarized by Apple.
+> 2. On macOS 15 or later: open **System Settings → Privacy & Security**, then click **Open Anyway**.
+> 3. On macOS 13 or 14: right-click `KeepAwake.app`, choose **Open**, then confirm **Open**.
+> 
+> You do this only once.
 
 > [!TIP]
 > To have KeepAwake start every time you log in, open Settings (right-click the icon → Settings…) and turn on **Start at Login**.
