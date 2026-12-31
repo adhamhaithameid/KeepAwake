@@ -7,12 +7,14 @@ struct SettingsWindowView: View {
         ZStack(alignment: .top) {
             KeepAwakeAmbientBackground()
 
-            // App icon branding at top of settings window
-            KeepAwakeBranding()
-                .frame(width: 64, height: 64)
-                .padding(.top, 12)
-                .accessibilityHidden(true)
-                .padding(.bottom, 8)
+            VStack(spacing: 18) {
+                // App icon branding at top of settings window
+                KeepAwakeBranding()
+                    .frame(width: 64, height: 64)
+                    .padding(.top, 12)
+                    .accessibilityHidden(true)
+
+                tabBar
 
                 Group {
                     switch controller.selectedTab {

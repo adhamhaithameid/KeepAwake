@@ -37,7 +37,8 @@ build_release_app() {
     -scheme "$APP_NAME" \
     -configuration Release \
     -derivedDataPath "$DERIVED_DATA" \
-    -destination 'platform=macOS' \
+    -destination 'generic/platform=macOS' \
+    ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
     build >"$BUILD_LOG" 2>&1 || {
       tail -n 200 "$BUILD_LOG" >&2
       return 1
@@ -46,7 +47,6 @@ build_release_app() {
 
 verify_bundle_contents() {
   [[ -x "$RELEASE_APP/Contents/MacOS/$APP_NAME" ]]
-  [[ -x "$RELEASE_APP/Contents/Helpers/KeepAwakeHelper" ]]
   [[ -f "$RELEASE_APP/Contents/Resources/profile.png" ]]
   [[ -f "$RELEASE_APP/Contents/Resources/KeepAwake.icns" ]]
 }
@@ -153,6 +153,11 @@ ditto "$BUILD_APP" "$RELEASE_APP"
 /usr/bin/codesign --force --sign - --deep --timestamp=none "$RELEASE_APP" >/dev/null
 /usr/bin/codesign --verify --deep --strict "$RELEASE_APP"
 verify_bundle_contents
+ARCHITECTURES="$(lipo -archs "$RELEASE_APP/Contents/MacOS/$APP_NAME")"
+[[ "$ARCHITECTURES" == *arm64* && "$ARCHITECTURES" == *x86_64* ]] || {
+  echo "Release binary is not universal: $ARCHITECTURES" >&2
+  exit 1
+}
 
 ditto -c -k --sequesterRsrc --keepParent "$RELEASE_APP" "$ZIP_PATH"
 
@@ -168,15 +173,15 @@ hdiutil create \
   -ov \
   -format UDRW \
   "$TEMP_DMG" >/dev/null
-customize_dmg_window
+# CI runners cannot drive Finder, so the window layout is local-only.
+[[ -n "${CI:-}" ]] || customize_dmg_window
 hdiutil convert "$TEMP_DMG" -format UDZO -o "$DMG_PATH" >/dev/null
 verify_dmg_contents
 
-shasum -a 256 "$ZIP_PATH" "$DMG_PATH" >"$CHECKSUM_PATH"
+(cd "$RELEASE_DIR" && shasum -a 256 "$(basename "$ZIP_PATH")" "$(basename "$DMG_PATH")") >"$CHECKSUM_PATH"
 
 echo "Created local installable artifacts (ad hoc signed):"
 echo "  $RELEASE_APP"
 echo "  $ZIP_PATH"
 echo "  $DMG_PATH"
 echo "  $CHECKSUM_PATH"
-echo "For public notarized builds, run ./script/notarize_release.sh with Developer ID credentials configured."

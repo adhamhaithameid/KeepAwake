@@ -112,13 +112,6 @@ struct SettingsTabView: View {
                         identifier: "settings.allowDisplaySleep"
                     )
 
-                    clickableToggleRow(
-                        title: "Allow Power Nap",
-                        detail: "Let Time Machine, push email, and background syncs run during your session.",
-                        hint: "Uses a lighter IOKit assertion that allows Power Nap — background activity like Time Machine and iCloud sync can still run while the session is active. When off, a stricter assertion blocks all idle activity.",
-                        isOn: $settings.allowPowerNap,
-                        identifier: "settings.allowPowerNap"
-                    )
                 }
 
                 // MARK: Automation

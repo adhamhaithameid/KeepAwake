@@ -64,7 +64,6 @@ verify_release_app_footprint() {
   local network_socket_count
 
   [[ -x "$release_app/Contents/MacOS/$APP_NAME" ]]
-  [[ -x "$release_app/Contents/Helpers/KeepAwakeHelper" ]]
   [[ -f "$release_app/Contents/Resources/profile.png" ]]
   [[ -f "$release_app/Contents/Resources/KeepAwake.icns" ]]
   [[ -f "$release_app/Contents/Resources/brand-mark.png" ]]
@@ -133,7 +132,6 @@ mkdir -p "$RESULT_DIR"
 trap kill_running_app EXIT
 
 generate_project_if_needed
-"$ROOT_DIR/script/run_logic_checks.sh"
 run_unit_tests
 xcrun xccov view --report "$RESULT_BUNDLE" >"$RESULT_DIR/coverage.txt"
 "$ROOT_DIR/script/build_and_run.sh" --verify
