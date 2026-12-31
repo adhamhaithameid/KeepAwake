@@ -26,6 +26,11 @@ measure_now_ms() {
 kill_running_app() {
   /usr/bin/osascript -e "tell application \"$APP_NAME\" to quit" >/dev/null 2>&1 || true
   pkill -x "$APP_NAME" >/dev/null 2>&1 || true
+  # Quitting is not instant; a dying copy would be measured in place of the new one.
+  for _ in {1..50}; do
+    pgrep -x "$APP_NAME" >/dev/null 2>&1 || break
+    sleep 0.1
+  done
 }
 
 assert_app_not_running() {

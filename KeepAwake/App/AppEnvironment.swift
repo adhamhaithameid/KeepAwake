@@ -1,4 +1,5 @@
 import Foundation
+import Sparkle
 
 @MainActor
 final class KeepAwakeAppEnvironment {
@@ -42,7 +43,13 @@ enum AppEnvironment {
             SettingsWindowView(controller: controller)
         }
         bridgeWindowManager.base = settingsWindowManager
-        let statusItemController = StatusItemController(controller: controller)
+        // Sparkle asks the user before it checks on its own. Not started under XCTest.
+        let updater = SPUStandardUpdaterController(
+            startingUpdater: NSClassFromString("XCTestCase") == nil,
+            updaterDelegate: nil,
+            userDriverDelegate: nil
+        )
+        let statusItemController = StatusItemController(controller: controller, updater: updater)
         let onboardingManager = OnboardingWindowManager()
 
         // Wire the "View Welcome Guide" action (UX-7).

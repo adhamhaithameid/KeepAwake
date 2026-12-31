@@ -1,18 +1,21 @@
 import AppKit
 import Combine
 import Foundation
+import Sparkle
 import SwiftUI
 
 @MainActor
 final class StatusItemController: NSObject {
     private let controller: KeepAwakeController
     private let statusItem: NSStatusItem
+    private let updater: SPUStandardUpdaterController
     private var cancellables: Set<AnyCancellable> = []
     /// Fires every second to keep the menu-bar label countdown live.
     private var labelTimer: Timer?
 
-    init(controller: KeepAwakeController) {
+    init(controller: KeepAwakeController, updater: SPUStandardUpdaterController) {
         self.controller = controller
+        self.updater = updater
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         super.init()
         configureButton()
@@ -327,6 +330,16 @@ final class StatusItemController: NSObject {
         settingsItem.isEnabled = true
         settingsItem.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: "Settings")
         menu.addItem(settingsItem)
+
+        // ── Updates ───────────────────────────────────────────────────────
+        let updateItem = NSMenuItem(
+            title: "Check for Updates…",
+            action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)),
+            keyEquivalent: ""
+        )
+        updateItem.target = updater
+        updateItem.image = NSImage(systemSymbolName: "arrow.down.circle", accessibilityDescription: nil)
+        menu.addItem(updateItem)
 
         // ── Quit ──────────────────────────────────────────────────────────
         // No keyEquivalent here — ⌘Q already triggers NSApp.terminate via the

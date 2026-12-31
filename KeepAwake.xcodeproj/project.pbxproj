@@ -8,10 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		05F90DC56ACD2B4935AD9197 /* brand-mark.png in Resources */ = {isa = PBXBuildFile; fileRef = 255B602E9F2580D9A02B2E38 /* brand-mark.png */; };
+		09331572172AF28532D9B2D8 /* InstallerCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18BC700E5812CE4EC95C592 /* InstallerCore.swift */; };
 		0AA11968A15E294417FC4D05 /* BatteryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27CDF3E4833A55335FDC65B /* BatteryMonitor.swift */; };
 		10C4CAB6EFDE5C4381636D47 /* ActivationDuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F452777BAE42564F577B6DF /* ActivationDuration.swift */; };
 		1856E78E58266EEEB40D183A /* ActivationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 360941895F9A0FC4E21F1229 /* ActivationSession.swift */; };
+		1B38718D59638027EC5CCF3F /* InstallerCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18BC700E5812CE4EC95C592 /* InstallerCore.swift */; };
 		1BDCC47D8AE2946EB3A9F614 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85423D273814D69B11EC25A8 /* AppSettings.swift */; };
+		1E58A489854FCED1825CF749 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = EAF444E810AE9F6BCA944EDF /* Sparkle */; };
+		23FD121A48AC2233EE6A7492 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A7FD24AB71C3BE096987421 /* Assets.xcassets */; };
 		264886B90AA3590098DA830F /* QuickActionsMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5700F7D64C4F16955135E53E /* QuickActionsMenuView.swift */; };
 		2C7B17B4D875FE2C6B076B75 /* ExternalLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B690FEEAF6512B783FDB8B6 /* ExternalLinks.swift */; };
 		303ED7F291777FF46F277251 /* AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C62BCF6E7A93B0B64AE9C68 /* AppTab.swift */; };
@@ -46,6 +50,8 @@
 		ED26539156FBF5C444DECD0D /* PowerSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18968446D92629E9BB54AF52 /* PowerSnapshot.swift */; };
 		EEB9130F9CFA796D779F5B8D /* KeepAwake.icns in Resources */ = {isa = PBXBuildFile; fileRef = DC63DF6080C8A7FCC9D5B733 /* KeepAwake.icns */; };
 		F2F6FD39DF465BE201992839 /* KeepAwakeControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF11E75A37AF2F31CB75D15 /* KeepAwakeControllerTests.swift */; };
+		F8E348AC40289F6EB3CDB083 /* InstallerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F502C419AC994C7F9F788D5 /* InstallerApp.swift */; };
+		FBEE1C9B57A592D71F9A8FC6 /* InstallerCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79D00B4BC7EF5B0B29B9C84D /* InstallerCoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,8 +91,11 @@
 		673FAB63DC0FCA0F12954B13 /* AddDurationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDurationSheet.swift; sourceTree = "<group>"; };
 		6B0F8F5DE54AF95CF094057C /* AboutTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutTabView.swift; sourceTree = "<group>"; };
 		6D8FAE75A6300EAC9E78D1CE /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		6F502C419AC994C7F9F788D5 /* InstallerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallerApp.swift; sourceTree = "<group>"; };
 		70CB028633FC7FE8124E964E /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		79D00B4BC7EF5B0B29B9C84D /* InstallerCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallerCoreTests.swift; sourceTree = "<group>"; };
 		85423D273814D69B11EC25A8 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		854DFC8F3B59C20778610380 /* KeepAwakeInstaller.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeepAwakeInstaller.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		88EB25ECA9DA2CB79022B350 /* AppSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsTests.swift; sourceTree = "<group>"; };
 		8B690FEEAF6512B783FDB8B6 /* ExternalLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalLinks.swift; sourceTree = "<group>"; };
 		90D2106EF4441B9F04BA96B4 /* ActivationDurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivationDurationTests.swift; sourceTree = "<group>"; };
@@ -107,10 +116,31 @@
 		D6E7B3E3C5281BADBA5879B3 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		DC63DF6080C8A7FCC9D5B733 /* KeepAwake.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = KeepAwake.icns; sourceTree = "<group>"; };
 		E983AFAB1D30C2346C7EE54F /* WakeAssertionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeAssertionController.swift; sourceTree = "<group>"; };
+		F18BC700E5812CE4EC95C592 /* InstallerCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallerCore.swift; sourceTree = "<group>"; };
 		FC80C51C6126B7675FBA3A09 /* SettingsWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		CEFEA15337FFC5086F20FAA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E58A489854FCED1825CF749 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
+		14B88FC24D35A2C13B3731C1 /* Installer */ = {
+			isa = PBXGroup;
+			children = (
+				6F502C419AC994C7F9F788D5 /* InstallerApp.swift */,
+				F18BC700E5812CE4EC95C592 /* InstallerCore.swift */,
+			);
+			path = Installer;
+			sourceTree = "<group>";
+		};
 		281C4065C575219251FD4F8D /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -130,6 +160,7 @@
 		2C87B63AED267E2FE0D0CE67 = {
 			isa = PBXGroup;
 			children = (
+				14B88FC24D35A2C13B3731C1 /* Installer */,
 				6FD848339273CC8F7ABB1D28 /* KeepAwake */,
 				A8980A9AAFF37DAB1458B19D /* KeepAwakeTests */,
 				73D922768EBD228DAC45B716 /* KeepAwakeUITests */,
@@ -195,6 +226,7 @@
 				90D2106EF4441B9F04BA96B4 /* ActivationDurationTests.swift */,
 				989BDDCC093E5CDA79136CFB /* ActivationSessionControllerTests.swift */,
 				88EB25ECA9DA2CB79022B350 /* AppSettingsTests.swift */,
+				79D00B4BC7EF5B0B29B9C84D /* InstallerCoreTests.swift */,
 				1DF11E75A37AF2F31CB75D15 /* KeepAwakeControllerTests.swift */,
 				9A6C3DD3F7F3BCF42D7DE574 /* RegressionTests.swift */,
 			);
@@ -205,6 +237,7 @@
 			isa = PBXGroup;
 			children = (
 				4FEB62EAE484684E3887256F /* KeepAwake.app */,
+				854DFC8F3B59C20778610380 /* KeepAwakeInstaller.app */,
 				C68CC4F6F1D1261D1E3646AA /* KeepAwakeTests.xctest */,
 				C82C857A554086FFC76A9D53 /* KeepAwakeUITests.xctest */,
 			);
@@ -242,6 +275,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		25F26C8858308D1FE8B6CB65 /* KeepAwakeInstaller */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAF8ABA826D5B3E7DB171C97 /* Build configuration list for PBXNativeTarget "KeepAwakeInstaller" */;
+			buildPhases = (
+				93F29CDBBEEAAD46837B74D0 /* Sources */,
+				94D105E20F948618EFD0FB2F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeepAwakeInstaller;
+			packageProductDependencies = (
+			);
+			productName = KeepAwakeInstaller;
+			productReference = 854DFC8F3B59C20778610380 /* KeepAwakeInstaller.app */;
+			productType = "com.apple.product-type.application";
+		};
 		333BC60B67E2B248B39796E8 /* KeepAwakeUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 76295E34C0FE9FA03D47E0E8 /* Build configuration list for PBXNativeTarget "KeepAwakeUITests" */;
@@ -266,6 +317,7 @@
 			buildPhases = (
 				5E18007E7BCD06BD2E63999F /* Sources */,
 				87B025F3B6E438BA7BC908A3 /* Resources */,
+				CEFEA15337FFC5086F20FAA6 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -273,6 +325,7 @@
 			);
 			name = KeepAwake;
 			packageProductDependencies = (
+				EAF444E810AE9F6BCA944EDF /* Sparkle */,
 			);
 			productName = KeepAwake;
 			productReference = 4FEB62EAE484684E3887256F /* KeepAwake.app */;
@@ -305,6 +358,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					25F26C8858308D1FE8B6CB65 = {
+						ProvisioningStyle = Automatic;
+					};
 					333BC60B67E2B248B39796E8 = {
 						TestTargetID = BF8994985C4FA0679C92C289;
 					};
@@ -322,12 +378,16 @@
 			);
 			mainGroup = 2C87B63AED267E2FE0D0CE67;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A118BA2C6DC1B39A95890C34 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A9936382A5A4538D3CD21447 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				BF8994985C4FA0679C92C289 /* KeepAwake */,
+				25F26C8858308D1FE8B6CB65 /* KeepAwakeInstaller */,
 				CEA2BB85F6D54472DB9166E8 /* KeepAwakeTests */,
 				333BC60B67E2B248B39796E8 /* KeepAwakeUITests */,
 			);
@@ -343,6 +403,14 @@
 				EEB9130F9CFA796D779F5B8D /* KeepAwake.icns in Resources */,
 				05F90DC56ACD2B4935AD9197 /* brand-mark.png in Resources */,
 				E5EC616B1EF566B21A2BDE57 /* profile.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94D105E20F948618EFD0FB2F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23FD121A48AC2233EE6A7492 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -364,6 +432,8 @@
 				7E41232493AC1FCA336F58AC /* ActivationDurationTests.swift in Sources */,
 				A4E731B92310B5FD71DEBBC1 /* ActivationSessionControllerTests.swift in Sources */,
 				CB8C482AB30BB0B12C051CA5 /* AppSettingsTests.swift in Sources */,
+				1B38718D59638027EC5CCF3F /* InstallerCore.swift in Sources */,
+				FBEE1C9B57A592D71F9A8FC6 /* InstallerCoreTests.swift in Sources */,
 				F2F6FD39DF465BE201992839 /* KeepAwakeControllerTests.swift in Sources */,
 				7E60FAEC5F4D351754285C46 /* RegressionTests.swift in Sources */,
 			);
@@ -402,6 +472,15 @@
 				407455B63D048CE6AC9B6ADB /* StatusItemController.swift in Sources */,
 				A80ED9FB5AA8763FEFAF9FCB /* WakeAssertionController.swift in Sources */,
 				9D635A6CE85A23D648A55556 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93F29CDBBEEAAD46837B74D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8E348AC40289F6EB3CDB083 /* InstallerApp.swift in Sources */,
+				09331572172AF28532D9B2D8 /* InstallerCore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -455,7 +534,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -474,11 +553,30 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				SPARKLE_PUBLIC_KEY = "wmzK5A9G5B2a/c+aUtQrxaIStRiVBPvuvuJQRgs+MsU=";
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
+		};
+		6171DCC25DA474C1E17C8183 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Installer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adhamhaithameid.keepawake.installer;
+				PRODUCT_MODULE_NAME = KeepAwakeInstaller;
+				PRODUCT_NAME = "Install KeepAwake";
+				SDKROOT = macosx;
+			};
+			name = Debug;
 		};
 		78B1637E1C3AEB0AA58DBFB8 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -516,6 +614,24 @@
 			};
 			name = Release;
 		};
+		97DE0940233A96CED733A293 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Installer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adhamhaithameid.keepawake.installer;
+				PRODUCT_MODULE_NAME = KeepAwakeInstaller;
+				PRODUCT_NAME = "Install KeepAwake";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
 		A05183B404B3D473B8B3F9DB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -523,7 +639,7 @@
 				CODE_SIGN_ENTITLEMENTS = KeepAwake/KeepAwake.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = KeepAwake/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -542,7 +658,7 @@
 				CODE_SIGN_ENTITLEMENTS = KeepAwake/KeepAwake.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = KeepAwake/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -605,7 +721,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -631,6 +747,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
+				SPARKLE_PUBLIC_KEY = "wmzK5A9G5B2a/c+aUtQrxaIStRiVBPvuvuJQRgs+MsU=";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -693,7 +810,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		CAF8ABA826D5B3E7DB171C97 /* Build configuration list for PBXNativeTarget "KeepAwakeInstaller" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6171DCC25DA474C1E17C8183 /* Debug */,
+				97DE0940233A96CED733A293 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A118BA2C6DC1B39A95890C34 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EAF444E810AE9F6BCA944EDF /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A118BA2C6DC1B39A95890C34 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1AB17D92C98942A089D4AC7E /* Project object */;
 }

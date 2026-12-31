@@ -20,8 +20,12 @@ version_from_project() {
 VERSION="$(version_from_project)"
 BUILD_APP="$DERIVED_DATA/Build/Products/Release/$APP_NAME.app"
 RELEASE_APP="$RELEASE_DIR/$APP_NAME.app"
-ZIP_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-macOS.zip"
-DMG_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-macOS.dmg"
+# Names have no version, so releases/latest/download/<name> always works.
+ZIP_PATH="$RELEASE_DIR/$APP_NAME-macOS.zip"
+DMG_PATH="$RELEASE_DIR/$APP_NAME-macOS.dmg"
+INSTALLER_NAME="Install KeepAwake"
+BUILD_INSTALLER="$DERIVED_DATA/Build/Products/Release/$INSTALLER_NAME.app"
+INSTALLER_DMG="$RELEASE_DIR/$APP_NAME-Installer.dmg"
 CHECKSUM_PATH="$RELEASE_DIR/SHA256SUMS.txt"
 
 generate_project_if_needed() {
@@ -31,7 +35,7 @@ generate_project_if_needed() {
 }
 
 build_release_app() {
-  rm -rf "$BUILD_APP"
+  rm -rf "$BUILD_APP" "$BUILD_INSTALLER"
   xcodebuild \
     -project "$PROJECT_PATH" \
     -scheme "$APP_NAME" \
@@ -178,10 +182,18 @@ hdiutil create \
 hdiutil convert "$TEMP_DMG" -format UDZO -o "$DMG_PATH" >/dev/null
 verify_dmg_contents
 
-(cd "$RELEASE_DIR" && shasum -a 256 "$(basename "$ZIP_PATH")" "$(basename "$DMG_PATH")") >"$CHECKSUM_PATH"
+# The web download: a small app that fetches the latest release.
+INSTALLER_ROOT="$RELEASE_DIR/.installer-root"
+ditto "$BUILD_INSTALLER" "$INSTALLER_ROOT/$INSTALLER_NAME.app"
+/usr/bin/codesign --force --sign - --timestamp=none "$INSTALLER_ROOT/$INSTALLER_NAME.app"
+/usr/bin/codesign --verify --strict "$INSTALLER_ROOT/$INSTALLER_NAME.app"
+hdiutil create -volname "$INSTALLER_NAME" -srcfolder "$INSTALLER_ROOT" -ov -format UDZO "$INSTALLER_DMG" >/dev/null
+
+(cd "$RELEASE_DIR" && shasum -a 256 "$(basename "$ZIP_PATH")" "$(basename "$DMG_PATH")" "$(basename "$INSTALLER_DMG")") >"$CHECKSUM_PATH"
 
 echo "Created local installable artifacts (ad hoc signed):"
 echo "  $RELEASE_APP"
 echo "  $ZIP_PATH"
 echo "  $DMG_PATH"
+echo "  $INSTALLER_DMG"
 echo "  $CHECKSUM_PATH"

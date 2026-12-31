@@ -22,6 +22,20 @@
                ReferencedContainer = "container:KeepAwake.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "25F26C8858308D1FE8B6CB65"
+               BuildableName = "KeepAwakeInstaller.app"
+               BlueprintName = "KeepAwakeInstaller"
+               ReferencedContainer = "container:KeepAwake.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
