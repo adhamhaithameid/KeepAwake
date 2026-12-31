@@ -28,13 +28,19 @@ jobs:
           fi
       - run: brew install xcodegen
       - run: xcodegen generate
-      - name: Build universal, ad-hoc signed DMG and zip
+      - name: Build universal, ad-hoc signed app, installer, DMGs and zip
         run: ./script/make_installers.sh
+      # Both the in-app updater and the installer refuse an unsigned download.
+      - name: Sign the update and write the appcast
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: ./script/sign_release.sh "$GITHUB_REF_NAME"
       # A draft: you read it, then publish it by hand.
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "$GITHUB_REF_NAME"
-          release/*.dmg release/*.zip release/SHA256SUMS.txt
+          release/*.dmg release/*.zip release/*.zip.sig
+          release/appcast.xml release/SHA256SUMS.txt
           --draft --verify-tag --generate-notes
